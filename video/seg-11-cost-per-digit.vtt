@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+Brute force: 10× more steps buys under a digit, so each digit costs > 10× more time
+
+00:00:03.600 --> 00:00:09.600
+Newton: time ×2 per level, digits +0.67 per level ⇒ ≈ ×2.8 per digit
+
+00:00:09.600 --> 00:00:21.000
+Both are exponential in the digits wanted: the base is what differs (2.8 vs > 10)

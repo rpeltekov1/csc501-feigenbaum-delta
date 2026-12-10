@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Digits per level: Aitken is slightly worse at n = 4, 5, then pulls ahead from n ≈ 6
+
+00:00:09.000 --> 00:00:14.000
+Errors shrink by a nearly constant ratio (≈ 1/δ), so three terms pin down the limit
+
+00:00:14.000 --> 00:00:21.000
+Aitken at n = 20: 13.02 → 15.73 digits for three subtractions and a division

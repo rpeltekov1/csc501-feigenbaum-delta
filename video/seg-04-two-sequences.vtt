@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Superstable R₁: ½ → 0.809 → ½, the miss is zero — an equation Newton can solve
+
+00:00:05.000 --> 00:00:11.000
+Near a split r₁ = 3 the orbit settles very slowly — found only by watching
+
+00:00:11.000 --> 00:00:16.000
+Sweep r: g₁(r) = r²(4 − r)/16 − ½ crosses zero at R₀ = 2 and R₁ = 1 + √5 ≈ 3.236
+
+00:00:16.000 --> 00:00:20.000
+Alternating: R₀ < r₁ < R₁ < r₂ < R₂ — both sequences shrink at ratio δ

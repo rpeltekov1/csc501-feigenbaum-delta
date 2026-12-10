@@ -98,7 +98,7 @@ footer.note { font-size:13px; color:var(--mute); padding:8px 18px; }
       } };
       const fb = document.createElement('div'); fb.className = 'fallback';
       fb.innerHTML = `<p>Fallback: the rendered animation for slide ${s} (1080p, H.264).</p>
-        <video controls preload="metadata" playsinline src="video/${SEG[s]}.mp4"></video>`;
+        <video controls preload="metadata" playsinline src="video/${SEG[s]}.mp4"><track kind="captions" src="video/${SEG[s]}.vtt" srclang="en" label="English"></track></video>`;
       panel.appendChild(fb);
       pages.push(entry); main.appendChild(q);
     }

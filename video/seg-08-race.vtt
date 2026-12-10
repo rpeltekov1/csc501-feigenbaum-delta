@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.500
+The race: correct digits of δ against elapsed time, on a log-time axis
+
+00:00:01.500 --> 00:00:05.933
+Newton: each level doubles the time and adds ≈ 0.67 digits, a straight line in log time
+
+00:00:05.933 --> 00:00:11.867
+Brute force: 10× more steps buys under a digit, and its estimates land early
+
+00:00:11.867 --> 00:00:15.500
+Newton: each level doubles the time and adds ≈ 0.67 digits, a straight line in log time
+
+00:00:15.500 --> 00:00:18.500
+Same 3.17 digits: Newton at 0.0074 s, brute force at 10.3 s, about 1,400× sooner
+
+00:00:18.500 --> 00:00:21.000
+1,400× is time to the same 3.17 digits; Newton then goes on to 13.02 digits in 66.4 s

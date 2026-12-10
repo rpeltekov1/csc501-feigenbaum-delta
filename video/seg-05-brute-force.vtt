@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.333
+Bisection on r: run T = 1000 steps from x = ½ at the midpoint, then test the period
+
+00:00:01.333 --> 00:00:02.000
+Step 1: m = 3.23497 returns p = 2 → b ← m
+
+00:00:02.000 --> 00:00:02.667
+Step 2: m = 3.06749 returns p = 2 → b ← m
+
+00:00:02.667 --> 00:00:03.333
+Step 3: m = 2.98374 returns p = 1 → a ← m
+
+00:00:03.333 --> 00:00:04.000
+Step 4: m = 3.02561 returns p = 2 → b ← m
+
+00:00:04.000 --> 00:00:04.667
+Step 5: m = 3.00468 returns p = 2 → b ← m
+
+00:00:04.667 --> 00:00:06.167
+m = 2.99421 < 3: no return for any p ≤ 4 → p = 5 ≥ 2 → b ← m
+
+00:00:06.167 --> 00:00:10.167
+m = 2.98898 is below the split at 3, yet at k = T the orbit is still bouncing
+
+00:00:10.167 --> 00:00:12.833
+unsettled → read as the higher period → split placed early
+
+00:00:12.833 --> 00:00:16.133
+Steps 8 to 40 halve the bracket onto 2.986638, not onto the true r₁ = 3
+
+00:00:16.133 --> 00:00:17.300
+T = 10³: the bracket closed at r₁ = 2.986638, 0.0134 below the true split at 3
+
+00:00:17.300 --> 00:00:22.967
+Error in r₁ ∝ c/T: each 10× in T cuts it about 10×, yet δ reaches only 3.17 digits

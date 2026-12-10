@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.233
+Up to n = 10 the two number types agree level for level
+
+00:00:05.233 --> 00:00:06.400
+float64 peaks at 7.35 digits at n = 11, then falls: 5.98 at n = 12
+
+00:00:06.400 --> 00:00:16.667
+float64 falls to 3.65 at n = 15 and 3.22 at n = 16; 60-digit keeps rising to 13.02
+
+00:00:16.667 --> 00:00:21.000
+R₁₉ and R₂₀ share 13 digits: in float64 their difference keeps only ≈ 3

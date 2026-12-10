@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Evaluate g₁(r) and g₁′(r) in one pass: step x from ½ twice, carrying x′ = dx/dr
+
+00:00:05.000 --> 00:00:08.000
+Step 1: follow the tangent at r⁽⁰⁾ = 3.2 down to zero → r⁽¹⁾ = 3.2375
+
+00:00:08.000 --> 00:00:11.000
+Zoom in: the tangent at r⁽¹⁾ lands on r⁽²⁾ ≈ 3.236070, 5.7 digits correct
+
+00:00:11.000 --> 00:00:14.000
+Error squares each step: correct digits 1.4 → 2.8 → 5.7 → 11.3 → 22.7
+
+00:00:14.000 --> 00:00:15.000
+Zoom back out: two tangents already put r on the root 1 + √5 = 3.2360679775
+
+00:00:15.000 --> 00:00:18.000
+Next level starts from the extrapolated guess: R₄ already right to 4.3 digits
+
+00:00:18.000 --> 00:00:21.000
+From such guesses Newton needed only 3 to 6 steps per level (6 at n = 2, 3 by n = 16)
