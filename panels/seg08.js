@@ -27,7 +27,7 @@
         sl.set(lt); const T = Math.pow(10, lt);
         c.clear();
         const rect = { x: 80, y: 30, w: 1120, h: 460 };
-        const ax = L.axes(ctx, rect, [1e-4, 100], [0, 16], { logx: true,
+        const ax = L.axes(ctx, rect, [1e-4, 100], [-1.6, 16], { logx: true,
           xticks: [1e-4, 1e-3, 1e-2, 0.1, 1, 10, 100], fmtx: v => v >= 1 ? String(v) : String(v),
           yticks: [0, 2, 4, 6, 8, 10, 12, 14, 16], xlabel: 'elapsed time (seconds, log scale)', ylabel: 'correct digits of δ' });
         L.clip(ctx, rect, () => {
@@ -46,7 +46,7 @@
           L.text(ctx, `Newton n = 6: ${nHit.d.toFixed(2)} digits at ${nHit.t.toFixed(4)} s`, ax.X(nHit.t) - 20, ax.Y(nHit.d) - 24, { color: L.OI.blue, size: 16, align: 'right', bg: '#fff' }); }
         if (T >= tB) {
           ctx.save(); ctx.strokeStyle = L.OI.vermilion; ctx.lineWidth = 3; ctx.strokeRect(ax.X(tB) - 13, ax.Y(BF[3].d) - 13, 26, 26); ctx.restore();
-          const y = ax.Y(1.0);
+          const y = ax.Y(-0.8);
           L.line(ctx, [[ax.X(nHit.t), y], [ax.X(tB), y]], L.INK, 2.5);
           L.text(ctx, '◀', ax.X(nHit.t) - 4, y + 6, { size: 18 }); L.text(ctx, '▶', ax.X(tB) - 12, y + 6, { size: 18 });
           L.text(ctx, `≈ ${Math.round(tB / nHit.t / 100) * 100 === 1400 ? '1,400' : Math.round(tB / nHit.t).toLocaleString('en-US')}× sooner to the same 3.17 digits (10.3 s ÷ 0.0074 s)`,
