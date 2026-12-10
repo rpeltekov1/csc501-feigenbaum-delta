@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computing Feigenbaum's δ: brute force vs Newton (CSC 401/501, GGroup 1)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root { --ink:#121212; --ground:#FDFDFB; --body:#2A2A2A; --mute:#666; --line:#DDDDD8; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; background:var(--ground); color:var(--body); font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+header { position:fixed; top:0; left:0; right:0; height:52px; display:flex; align-items:center; gap:14px; padding:0 18px; border-bottom:3px solid var(--ink); background:var(--ground); z-index:5; }
+header h1 { font: 600 19px Georgia, serif; margin:0; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; }
+header .nav { display:flex; gap:8px; align-items:center; }
+header button, .btn { font: 600 15px system-ui, sans-serif; background:#fff; color:var(--ink); border:2px solid var(--ink); padding:6px 12px; cursor:pointer; }
+header button:hover, .btn:hover { background:var(--ink); color:#fff; }
+#count { font: 15px ui-monospace, monospace; min-width:150px; text-align:center; }
+select { font: 15px system-ui; border:2px solid var(--ink); padding:5px; background:#fff; max-width:260px; }
+main { position:absolute; top:52px; bottom:0; left:0; right:0; overflow:auto; }
+.page { display:none; min-height:100%; padding:18px 18px 40px; }
+.page.on { display:block; }
+.page.slide { display:none; align-items:center; justify-content:center; height:100%; padding:12px; }
+.page.slide.on { display:flex; }
+.page.slide img { max-width:100%; max-height:100%; border:2px solid var(--ink); background:#fff; }
+.panel { max-width:1320px; margin:0 auto; }
+.panel h2 { font: 600 28px Georgia, serif; color:var(--ink); margin:4px 0 4px; padding-bottom:8px; border-bottom:4px solid var(--ink); }
+.panel .kick { font: 600 14px system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin:0; }
+.pcanvas { display:block; border:2px solid var(--ink); background:#FDFDFB; margin:12px 0 8px; }
+.controls { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; margin:8px 0; }
+.ctl { display:flex; align-items:center; gap:8px; font: 16px system-ui; }
+.ctl input[type=range] { width:220px; }
+.ctl-label { font-weight:600; }
+.ctl-val { font: 16px ui-monospace, monospace; min-width:110px; }
+.readout { font: 17px/1.45 ui-monospace, monospace; background:#F4F4EF; border:1px solid #888; padding:10px 14px; margin:8px 0; white-space:pre-wrap; }
+.pcaption { font-size:21px; color:var(--ink); border-left:6px solid var(--ink); padding:4px 12px; margin:10px 0; }
+.peq { font-size:19px; margin:6px 0; overflow-x:auto; }
+.row { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; }
+.row > * { flex: 1 1 300px; }
+.fallback { margin-top:22px; border-top:2px solid var(--line); padding-top:12px; }
+.fallback p { font-size:15px; color:var(--mute); margin:0 0 6px; }
+.fallback video { width:100%; max-width:960px; border:2px solid var(--ink); background:#000; }
+footer.note { font-size:13px; color:var(--mute); padding:8px 18px; }
+@media (max-width:700px) { header h1 { font-size:15px; } #count { min-width:90px; } select { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Computing Feigenbaum’s δ — brute force vs Newton · CSC 401/501 · GGroup 1</h1>
+  <div class="nav">
+    <select id="jump" aria-label="Jump to page"></select>
+    <button id="prev" aria-label="Previous page">←</button>
+    <span id="count"></span>
+    <button id="next" aria-label="Next page">→</button>
+  </div>
+</header>
+<main id="main"></main>
+
+<script src="data.js"></script>
+<script src="panels/lib.js"></script>
+<script src="panels/seg02.js"></script>
+<script src="panels/seg03.js"></script>
+<script src="panels/seg04.js"></script>
+<script src="panels/seg05.js"></script>
+<script src="panels/seg06.js"></script>
+<script src="panels/seg07.js"></script>
+<script src="panels/seg08.js"></script>
+<script src="panels/seg10.js"></script>
+<script src="panels/seg11.js"></script>
+<script>
+(function () {
+  const TITLES = ['Cover', 'The problem', 'The phenomenon', 'Two sequences', 'Method 1: brute force',
+    'Method 2: Newton', 'Aitken acceleration', 'Experiment 1: the race', 'Experiment 2: level by level',
+    'Experiment 3: precision', 'Analysis', 'Conclusion', 'AI documentation appendix', 'References'];
+  const SEG = { 2: 'seg-02-hump-cobweb', 3: 'seg-03-bifurcation', 4: 'seg-04-two-sequences',
+    5: 'seg-05-brute-force', 6: 'seg-06-newton', 7: 'seg-07-aitken', 8: 'seg-08-race',
+    10: 'seg-10-precision', 11: 'seg-11-cost-per-digit' };
+  const main = document.getElementById('main'), jump = document.getElementById('jump');
+  const pages = [];
+  for (let s = 1; s <= 14; s++) {
+    const n = String(s).padStart(2, '0');
+    const p = document.createElement('section'); p.className = 'page slide';
+    p.innerHTML = `<img src="slides/slide-${n}.png" alt="Slide ${s}: ${TITLES[s - 1]}" loading="${s < 3 ? 'eager' : 'lazy'}">`;
+    pages.push({ el: p, label: `Slide ${s} · ${TITLES[s - 1]}` }); main.appendChild(p);
+    if (SEG[s]) {
+      const q = document.createElement('section'); q.className = 'page';
+      const panel = document.createElement('div'); panel.className = 'panel';
+      panel.innerHTML = `<p class="kick">Slide ${s} · interactive</p>`;
+      q.appendChild(panel);
+      const def = window.PANELS[n];
+      const host = document.createElement('div'); panel.appendChild(host);
+      const entry = { el: q, label: `Slide ${s} · interactive`, mounted: false, mount: () => {
+        if (entry.mounted) return; entry.mounted = true;
+        if (def) {
+          const h = document.createElement('h2'); h.textContent = def.title || TITLES[s - 1]; host.before(h);
+          try { def.mount(host, window.L); } catch (e) { host.textContent = 'This panel failed to load: ' + e.message; console.error(e); }
+        } else { host.textContent = 'Interactive panel not available; the video below shows the same animation.'; }
+      } };
+      const fb = document.createElement('div'); fb.className = 'fallback';
+      fb.innerHTML = `<p>Fallback: the rendered animation for slide ${s} (1080p, H.264).</p>
+        <video controls preload="metadata" playsinline src="video/${SEG[s]}.mp4"></video>`;
+      panel.appendChild(fb);
+      pages.push(entry); main.appendChild(q);
+    }
+  }
+  pages.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${p.label}`; jump.appendChild(o); });
+  let cur = 0;
+  function show(i) {
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    pages[cur].el.classList.remove('on');
+    pages[cur].el.querySelectorAll('video').forEach((v) => v.pause());
+    cur = i; const p = pages[cur]; p.el.classList.add('on'); if (p.mount) p.mount();
+    main.scrollTop = 0;
+    document.getElementById('count').textContent = `${cur + 1} / ${pages.length}`;
+    jump.value = cur;
+    if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  document.getElementById('prev').onclick = () => show(cur - 1);
+  document.getElementById('next').onclick = () => show(cur + 1);
+  jump.onchange = () => show(+jump.value);
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { show(cur + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(cur - 1); e.preventDefault(); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(pages.length - 1);
+  });
+  const h = parseInt(location.hash.slice(1), 10);
+  show(Number.isFinite(h) ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>
